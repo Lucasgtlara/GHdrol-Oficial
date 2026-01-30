@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GHDROL - Fórmula Avançada</title>
+    <style>
+        /* --- CONFIGURAÇÕES GERAIS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            /* Fundo da página continua escuro para as bordas */
+            background-color: #0d0d0d; 
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        /* --- ESTILO DA IMAGEM DE FUNDO (GHDROL) --- */
+        .full-screen-container {
+            width: 100%;
+            height: 100%;
+            text-align: center;
+        }
+
+        .full-screen-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            max-width: 1920px; 
+            margin: 0 auto;
+        }
+
+        /* Link que cobre a imagem inteira */
+        .link-wrapper {
+            display: block;
+            cursor: pointer;
+            text-decoration: none;
+            width: 100%;
+        }
+
+        /* --- ESTILO DO MODAL DE COOKIES (POPUP) --- */
+        .cookie-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            
+            /* AQUI ESTÁ A MUDANÇA PARA FICAR TRANSPARENTE E EMBAÇADO */
+            background-color: rgba(0, 0, 0, 0.25); /* Preto bem clarinho (25%) */
+            backdrop-filter: blur(8px); /* O efeito de "vidro embaçado" mais forte */
+            -webkit-backdrop-filter: blur(8px); /* Para funcionar no Safari/iPhone */
+            
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .cookie-box {
+            background-color: #ffffff; /* Fundo Branco */
+            width: 100%;
+            max-width: 500px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            text-align: left;
+        }
+
+        .cookie-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .cookie-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #111;
+        }
+
+        .cookie-close {
+            font-size: 1.5rem;
+            color: #666;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .cookie-text {
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        .cookie-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border: none;
+            transition: opacity 0.2s;
+        }
+
+        /* Botão Cinza Claro */
+        .btn-pref {
+            background-color: #f3f4f6; 
+            color: #333;
+        }
+        
+        /* Botão Escuro */
+        .btn-accept {
+            background-color: #1f2937; 
+            color: #fff;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="cookieModal" class="cookie-overlay">
+        <div class="cookie-box">
+            <div class="cookie-header">
+                <span class="cookie-title">Configurações de Cookies</span>
+                <span class="cookie-close" onclick="fecharModal()">&times;</span>
+            </div>
+            <p class="cookie-text">
+                Usamos cookies e tecnologias semelhantes para ajudar a personalizar o conteúdo, 
+                adaptar e medir anúncios e fornecer uma melhor experiência. Ao clicar em aceitar, 
+                você concorda com isso, conforme descrito em nossa Política de Cookies.
+            </p>
+            <div class="cookie-buttons">
+                <button class="btn btn-pref" onclick="irParaOferta()">Preferências</button>
+                <button class="btn btn-accept" onclick="irParaOferta()">Aceitar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="full-screen-container">
+        <a href="#" class="link-wrapper" onclick="irParaOferta(); return false;">
+            <img src="produto.jpg" alt="GHDROL Suplemento" class="full-screen-img">
+        </a>
+    </div>
+
+    <script>
+        // --- COLOQUE SEU LINK AQUI ---
+        const linkAfiliado = "SEU_LINK_DE_AFILIADO_AQUI";
+
+        // Função que leva para o link
+        function irParaOferta() {
+            window.location.href = linkAfiliado;
+        }
+
+        // Função apenas para fechar o modal
+        function fecharModal() {
+            document.getElementById('cookieModal').style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>
